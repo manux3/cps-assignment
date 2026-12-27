@@ -1,0 +1,68 @@
+
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+int main()
+{
+    char inputs[30][100];
+    char cleaned[30][100];
+    int isPalindrome[30];
+    int count, i, j, k, len;
+    int total = 0;
+
+    printf("Enter number of strings: ");
+    scanf("%d", &count);
+    getchar();
+
+    for(i = 0; i < count; i++)
+    {
+        printf("\nEnter word or phrase %d: ", i + 1);
+        fgets(inputs[i], 100, stdin);
+
+        
+        j = 0;
+        for(k = 0; inputs[i][k] != '\0'; k++)
+        {
+            if(inputs[i][k] != ' ' && inputs[i][k] != '\n')
+            {
+                cleaned[i][j] = tolower(inputs[i][k]);
+                j++;
+            }
+        }
+        cleaned[i][j] = '\0';
+
+        // Check palindrome
+        len = strlen(cleaned[i]);
+        isPalindrome[i] = 1;
+
+        for(j = 0; j < len / 2; j++)
+        {
+            if(cleaned[i][j] != cleaned[i][len - 1 - j])
+            {
+                isPalindrome[i] = 0;
+                break;
+            }
+        }
+
+        if(isPalindrome[i] == 1)
+            total++;
+    }
+
+    // Display results
+    printf("\n--- PALINDROME CHECK RESULTS ---\n");
+
+    for(i = 0; i < count; i++)
+    {
+        printf("%s : ", inputs[i]);
+
+        if(isPalindrome[i] == 1)
+            printf("PALINDROME\n");
+        else
+            printf("NOT PALINDROME\n");
+    }
+
+    printf("\nTotal Palindromes: %d\n", total);
+
+    return 0;
+}
